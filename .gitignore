@@ -1,0 +1,53 @@
+# Secrets
+.env
+.env.*
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Databases (local dev data — never commit)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# ML Models (large binary files)
+*.pkl
+*.pickle
+*.h5
+*.pt
+app/ai/models/*.pkl
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Alembic versions (keep structure, exclude auto-generated)
+# alembic/versions/*.py
+
+# Data
+data/
+
+# Qdrant
+qdrant_data/

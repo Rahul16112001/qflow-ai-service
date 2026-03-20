@@ -1,0 +1,22 @@
+{
+  "DELHI_CP": {
+    "city": "DELHI",
+    "bounds": [28.62, 77.20, 28.65, 77.24]
+  },
+  "DELHI_SOUTH": {
+    "city": "DELHI",
+    "bounds": [28.52, 77.20, 28.58, 77.30]
+  },
+  "DELHI_EAST": {
+    "city": "DELHI",
+    "bounds": [28.60, 77.28, 28.66, 77.34]
+  },
+  "DELHI_NORTH": {
+    "city": "DELHI",
+    "bounds": [28.68, 77.18, 28.74, 77.26]
+  },
+  "DELHI_WEST": {
+    "city": "DELHI",
+    "bounds": [28.60, 77.08, 28.66, 77.18]
+  }
+}
