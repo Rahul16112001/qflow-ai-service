@@ -28,6 +28,51 @@ class ToolCallValidator:
     Singleton created in bootstrap.
     """
 
+    def normalize(self, tool_name: str, params: dict) -> dict:
+        """
+        Pre-validation normalization — coerce known LLM formatting failures.
+        Only for create_order.items — no other fields touched.
+        Deterministic, minimal, safe. Never raises.
+        """
+        try:
+            if tool_name != "create_order":
+                return params
+            if not isinstance(params, dict):
+                return params
+
+            items = params.get("items")
+            if isinstance(items, list):
+                return params  # already correct
+
+            if isinstance(items, str) and items.strip():
+                # Parse "cmm6m8faw0004e5s8ozvueb9pp_0 x 2" → [{"item_id": "...", "quantity": 2}]
+                import re
+                match = re.match(r"^(\S+)\s+x\s+(\d+)$", items.strip())
+                if match:
+                    item_id  = match.group(1)
+                    quantity = int(match.group(2))
+                    logger.info(
+                        "tool_call_validator: coerced items string → array "
+                        "item_id=%s quantity=%d", item_id, quantity
+                    )
+                    return {**params, "items": [{"item_id": item_id, "quantity": quantity}]}
+
+                # Try plain item_id with no quantity
+                match = re.match(r"^(\S+)$", items.strip())
+                if match:
+                    item_id = match.group(1)
+                    logger.info(
+                        "tool_call_validator: coerced bare item_id → array "
+                        "item_id=%s quantity=1", item_id
+                    )
+                    return {**params, "items": [{"item_id": item_id, "quantity": 1}]}
+
+            return params
+
+        except Exception as e:
+            logger.warning("tool_call_validator: normalize failed: %s", str(e))
+            return params
+
     def validate(self, tool_name: str, params: dict) -> dict:
         """
         Validate tool_name and params against TOOL_SCHEMA_MAP.
@@ -78,6 +123,8 @@ class ToolCallValidator:
                     return self._invalid(
                         f"required param is None: {field}"
                     )
+                
+            logger.info("tool_call_validator: validating tool=%s params=%s", tool_name, params)    
 
             # ── 5. Check argument types ───────────────────────────────────────
             for field, value in params.items():

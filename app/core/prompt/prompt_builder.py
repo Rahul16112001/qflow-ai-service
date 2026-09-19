@@ -144,10 +144,6 @@ class PromptBuilder:
         
     @staticmethod
     def _build_identity_block(identity_context: dict) -> str:
-        """
-        Build formatted identity string for LLM context.
-        Pure function — no side effects. Never raises.
-        """
         try:
             if not isinstance(identity_context, dict) or not identity_context:
                 return ""
@@ -161,6 +157,18 @@ class PromptBuilder:
             identity_type = identity_context.get("identity_type")
             if isinstance(identity_type, str) and identity_type:
                 lines.append(f"identity_type: {identity_type}")
+
+            # Shop context injection — grounds LLM to current shop
+            if identity_type == "shop":
+                tenant_id = identity_context.get("tenant_id")
+                if isinstance(tenant_id, str) and tenant_id:
+                    lines.append(f"shop_id: {tenant_id}")
+                    lines.append(
+                        "RULE: You are in SHOP MODE. "
+                        "You MUST NOT search, mention, or recommend any other shop. "
+                        "You MUST only use this shop's menu and tools. "
+                        "If an item is unavailable, ask for clarification instead of switching shops."
+                    )
 
             if not lines:
                 return ""

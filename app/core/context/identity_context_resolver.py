@@ -72,9 +72,11 @@ class IdentityContextResolver:
             role = self._ROLE_MAP.get(identity_type, "user_assistant")
 
             # Step 4 — return
+            tenant_id = getattr(identity, "tenant_id", None)
             return {
                 "identity_type": identity_type.value,
                 "role":          role,
+                "tenant_id":     tenant_id,
             }
 
         except Exception as e:

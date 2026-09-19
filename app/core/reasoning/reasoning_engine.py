@@ -231,6 +231,10 @@ class ReasoningEngine:
 
                     # ── ToolCallValidator ─────────────────────────────────────
                     if self._tool_call_validator is not None:
+                        # Normalize before validation — coerce LLM formatting
+                        params = self._tool_call_validator.normalize(
+                            tool_name, params
+                        )
                         validation = self._tool_call_validator.validate(
                             tool_name, params
                         )

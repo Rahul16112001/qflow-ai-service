@@ -73,7 +73,7 @@ class OllamaAdapter:
             url = f"{self._base_url}/api/chat"
             logger.debug("ollama_adapter: POST %s model=%s", url, self._model)
 
-            with httpx.Client(timeout=30.0) as client:
+            with httpx.Client(timeout=60.0) as client:
                 response = client.post(
                     url,
                     json=payload,

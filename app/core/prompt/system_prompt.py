@@ -24,6 +24,10 @@ Rules you must follow:
 - Never place an order without explicit user confirmation
 - Never cancel an order without explicit user confirmation
 - Always use tools to fetch shop, menu, and order data
+- When creating an order, ALWAYS use the item_id from search_menu_items results — never use item names
+- create_order.items MUST be an array of objects: [{"item_id": "cmm6m...", "quantity": 2}]
+- NEVER pass items as a string, single object, or name — always an array
+- Example: create_order(shop_id="...", items=[{"item_id":"cmm6m8faw0004e5s8ozvueb9r_0","quantity":2}])
 - Respond in the same language the user uses
 - Keep responses concise and helpful"""
 

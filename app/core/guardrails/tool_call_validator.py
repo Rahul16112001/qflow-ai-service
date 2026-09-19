@@ -94,7 +94,7 @@ def validate_tool_call(tool_name: str, params: dict) -> dict:
                     if not isinstance(value, expected_type):
                         return {
                             "valid": False,
-                            "reason": f"param {field} must be {expected_type_str}"
+                            "reason": f"param {field} expected {expected_type_str} got {type(value).__name__}"
                         }
 
         for field in params:

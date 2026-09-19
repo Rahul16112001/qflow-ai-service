@@ -152,9 +152,11 @@ class ToolRouter:
                 if isinstance(c, dict):
                     result.append(c)
                 else:
+                    pid = getattr(c, "product_id", None)
                     result.append({
+                        "item_id":     pid,
+                        "product_id":  pid,
                         "shop_id":     getattr(c, "shop_id",                   None),
-                        "product_id":  getattr(c, "product_id",                None),
                         "name":        getattr(c, "product_name",              None),
                         "price":       getattr(c, "price",                     None),
                         "available":   getattr(c, "availability",              None),
